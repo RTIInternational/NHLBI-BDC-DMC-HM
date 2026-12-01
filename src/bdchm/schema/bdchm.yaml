@@ -4594,6 +4594,9 @@ enums:
       "OMOP:4020553":
         description: "SNOMED Oxygen saturation measurement | SpO2"
         meaning: OMOP:4020553
+      "CMO:0001324":
+        description: "oxygen saturation | The amount of oxygen bound to hemoglobin in the blood expressed as a percentage of the maximal binding capacity."
+        meaning: CMO:0001324
       "OMOP:4302666":
         description: "SNOMED Body temperature"
         meaning: OMOP:4302666
