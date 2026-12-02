@@ -822,9 +822,9 @@
 <td>SNOMED hemo_a1c</td>
 </tr>
 <tr>
-<td>OMOP:4284103</td>
-<td>OMOP:4284103</td>
-<td>SNOMED icam</td>
+<td>OBA:2100050</td>
+<td>OBA:2100050</td>
+<td>ICAM-1</td>
 </tr>
 <tr>
 <td>OMOP:3001804</td>
@@ -1317,6 +1317,11 @@
 <td>SNOMED Oxygen saturation measurement</td>
 </tr>
 <tr>
+<td>CMO:0001324</td>
+<td>CMO:0001324</td>
+<td>oxygen saturation</td>
+</tr>
+<tr>
 <td>OMOP:4302666</td>
 <td>OMOP:4302666</td>
 <td>SNOMED Body temperature</td>
@@ -1684,6 +1689,11 @@
 <tr>
 <td>OMOP:3022096</td>
 <td>OMOP:3022096</td>
+<td>basophil percentage</td>
+</tr>
+<tr>
+<td>OBA:2045390</td>
+<td>OBA:2045390</td>
 <td>basophil percentage</td>
 </tr>
 <tr>
@@ -2403,10 +2413,10 @@ permissible_values:
     text: OMOP:4184637
     description: SNOMED hemo_a1c | Hemoglobin A1c measurement
     meaning: OMOP:4184637
-  OMOP:4284103:
-    text: OMOP:4284103
-    description: SNOMED icam | Lymphocyte antigen CD54
-    meaning: OMOP:4284103
+  OBA:2100050:
+    text: OBA:2100050
+    description: 'ICAM-1 | amount of intercellular adhesion molecule 1 in blood | '
+    meaning: OBA:2100050
   OMOP:3001804:
     text: OMOP:3001804
     description: LOINC il1_beta | Interleukin 1 beta [Mass/volume] in Serum or Plasma
@@ -2808,6 +2818,11 @@ permissible_values:
     text: OMOP:4020553
     description: SNOMED Oxygen saturation measurement | SpO2
     meaning: OMOP:4020553
+  CMO:0001324:
+    text: CMO:0001324
+    description: oxygen saturation | The amount of oxygen bound to hemoglobin in the
+      blood expressed as a percentage of the maximal binding capacity.
+    meaning: CMO:0001324
   OMOP:4302666:
     text: OMOP:4302666
     description: SNOMED Body temperature
@@ -3161,6 +3176,11 @@ permissible_values:
     text: OMOP:3022096
     description: basophil percentage | Basophils/100 leukocytes in Blood
     meaning: OMOP:3022096
+  OBA:2045390:
+    text: OBA:2045390
+    description: basophil percentage | Percentage of WBC that is basophils | basophil
+      ratio
+    meaning: OBA:2045390
   OMOP:37057122:
     text: OMOP:37057122
     description: LOINC | Deceleration time | Blood flow deceleration time during diastole
