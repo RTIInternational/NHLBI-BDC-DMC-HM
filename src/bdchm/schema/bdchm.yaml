@@ -4297,9 +4297,9 @@ enums:
       "OMOP:4184637":
         description: "SNOMED hemo_a1c | Hemoglobin A1c measurement"
         meaning: OMOP:4184637
-      "OMOP:4284103":
-        description: "SNOMED icam | Lymphocyte antigen CD54"
-        meaning: OMOP:4284103
+      "OBA:2100050":
+        description: "ICAM-1 | amount of intercellular adhesion molecule 1 in blood | "
+        meaning: OBA:2100050
       "OMOP:3001804":
         description: "LOINC il1_beta | Interleukin 1 beta [Mass/volume] in Serum or Plasma"
         meaning: OMOP:3001804
@@ -4594,6 +4594,9 @@ enums:
       "OMOP:4020553":
         description: "SNOMED Oxygen saturation measurement | SpO2"
         meaning: OMOP:4020553
+      "CMO:0001324":
+        description: "oxygen saturation | The amount of oxygen bound to hemoglobin in the blood expressed as a percentage of the maximal binding capacity."
+        meaning: CMO:0001324
       "OMOP:4302666":
         description: "SNOMED Body temperature"
         meaning: OMOP:4302666
@@ -4816,6 +4819,9 @@ enums:
       "OMOP:3022096":
         description: "basophil percentage | Basophils/100 leukocytes in Blood"
         meaning: OMOP:3022096
+      "OBA:2045390":
+        description: "basophil percentage | Percentage of WBC that is basophils | basophil ratio"
+        meaning: OBA:2045390
       "OMOP:37057122":
         description: "LOINC | Deceleration time | Blood flow deceleration time during diastole"
         meaning: OMOP:37057122
