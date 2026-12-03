@@ -361,7 +361,7 @@ classes:
 
   Questionnaire:
     is_a: Entity
-    description: A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR)
+    description: A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR) A Questionnaire is not tied to a Participant; a published instrument such as the CES-D is defined once and shared by every study and QuestionnaireResponse that uses it.
     attributes:
       name:
         description: Name for this Questionnaire (computer friendly)
@@ -401,12 +401,16 @@ classes:
         multivalued: true
         required: false
       items:
-        description: A collection of QuestionnaireItem objects which encapsulate the question being asked.
+        description: A collection of QuestionnaireItem objects which encapsulate the question being asked. The items are nested in the Questionnaire and keep their own ids, so a QuestionnaireResponseItem can refer to the question it answers.
         range: QuestionnaireItem
         multivalued: true
+        inlined_as_list: true
         required: true
     slots:
       - identity
+    slot_usage:
+      identity:
+        description: Standard identifiers for the instrument, such as a LOINC panel code for a published questionnaire. Leave empty for study-specific questionnaires that have no external identifier.
 
   QuestionnaireItem:
     is_a: Entity
@@ -435,6 +439,10 @@ classes:
     is_a: Entity
     description: QuestionnaireResponse provides a complete or partial list of answers to a set of questions filled when responding to a questionnaire. (FHIR)
     attributes:
+      has_questionnaire:
+        description: A reference to the Questionnaire that this QuestionnaireResponse answers. One Questionnaire serves every response to that instrument, whichever of its questions a participant was asked.
+        range: Questionnaire
+        required: true
       age_at_response:
         description: The age (in days) of the Participant when the QuestionnaireResponse was captured.
         range: integer
@@ -442,10 +450,11 @@ classes:
           ucum_code: d
         required: false
       items:
-        description: A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response.
+        description: A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. Holds only the questions this participant answered, so a response need not cover every item of its Questionnaire (skipped or conditional questions are simply absent). May be empty when only a score derived from the response is available.
         range: QuestionnaireResponseItem
         multivalued: true
-        required: true
+        inlined_as_list: true
+        required: false
     slots:
       - associated_visit
     slot_usage:
@@ -453,7 +462,6 @@ classes:
         required: true
 
   QuestionnaireResponseItem:
-    is_a: Entity
     description: QuestionnaireResponseItem provides a complete or partial list of answers to a set of questions filled when responding to a questionnaire. (FHIR)
     attributes:
       has_questionnaire_item:
@@ -463,10 +471,10 @@ classes:
       response_value:
         description: The value captured for this questionnaire response item.
         range: QuestionnaireResponseValue
+        inlined: true
         required: true
 
   QuestionnaireResponseValue:
-    is_a: Entity
     description: Single-valued answer to the question. (FHIR)
     abstract: true
     attributes:
@@ -1578,6 +1586,14 @@ classes:
         multivalued: true
         range: Context
         required: false
+      associated_artifact:
+        description: A reference to the assay, file, or questionnaire response that was used in generating this observation.
+        range: Entity
+        any_of:
+          - range: Assay
+          - range: File
+          - range: QuestionnaireResponse
+        required: false
     slots:
       - associated_visit
       - associated_participant
@@ -1613,14 +1629,6 @@ classes:
           - This field holds the "key" in the core key-value pair comprised of the observation_type field and the relevant value(s) field.
         range: MeasurementObservationTypeEnum
         required: true
-      associated_artifact:
-        description: A reference to the assay, file, or questionnaire that was used in generating this observation.
-        range: Entity
-        any_of:
-          - range: Assay
-          - range: File
-          - range: QuestionnaireResponse
-        required: false
       body_site:
         description: The body site that is the focus of this observation, if applicable.
         range: BodySite
