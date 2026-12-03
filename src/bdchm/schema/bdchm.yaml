@@ -400,9 +400,10 @@ classes:
         multivalued: true
         required: false
       items:
-        description: A collection of QuestionnaireItem objects which encapsulate the question being asked.
+        description: A collection of QuestionnaireItem objects which encapsulate the question being asked. The items are nested in the Questionnaire and keep their own ids, so a QuestionnaireResponseItem can refer to the question it answers.
         range: QuestionnaireItem
         multivalued: true
+        inlined_as_list: true
         required: true
     slots:
       - identity
@@ -438,7 +439,7 @@ classes:
     description: QuestionnaireResponse provides a complete or partial list of answers to a set of questions filled when responding to a questionnaire. (FHIR)
     attributes:
       has_questionnaire:
-        description: A reference to the Questionnaire that this QuestionnaireResponse answers.
+        description: A reference to the Questionnaire that this QuestionnaireResponse answers. One Questionnaire serves every response to that instrument, whichever of its questions a participant was asked.
         range: Questionnaire
         required: true
       age_at_response:
@@ -448,7 +449,7 @@ classes:
           ucum_code: d
         required: false
       items:
-        description: A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. May be empty when only a score derived from the response is available.
+        description: A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. Holds only the questions this participant answered, so a response need not cover every item of its Questionnaire (skipped or conditional questions are simply absent). May be empty when only a score derived from the response is available.
         range: QuestionnaireResponseItem
         multivalued: true
         inlined_as_list: true
