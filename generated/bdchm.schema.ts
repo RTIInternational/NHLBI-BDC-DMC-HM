@@ -1785,8 +1785,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON4176265 = "OMOP:4176265",
     /** SNOMED hemo_a1c | Hemoglobin A1c measurement */
     OMOPCOLON4184637 = "OMOP:4184637",
-    /** SNOMED icam | Lymphocyte antigen CD54 */
-    OMOPCOLON4284103 = "OMOP:4284103",
+    /** ICAM-1 | amount of intercellular adhesion molecule 1 in blood |  */
+    OBACOLON2100050 = "OBA:2100050",
     /** LOINC il1_beta | Interleukin 1 beta [Mass/volume] in Serum or Plasma */
     OMOPCOLON3001804 = "OMOP:3001804",
     /** LOINC il10 | Interleukin 10 [Mass/volume] in Serum or Plasma */
@@ -1983,6 +1983,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON36303745 = "OMOP:36303745",
     /** SNOMED Oxygen saturation measurement | SpO2 */
     OMOPCOLON4020553 = "OMOP:4020553",
+    /** oxygen saturation | The amount of oxygen bound to hemoglobin in the blood expressed as a percentage of the maximal binding capacity. */
+    CMOCOLON0001324 = "CMO:0001324",
     /** SNOMED Body temperature */
     OMOPCOLON4302666 = "OMOP:4302666",
     /** LOINC Tumor necrosis factor alpha [Mass/volume] in Serum or Plasma | Tumor necrosis factor.alpha [Mass/volume] in Serum or Plasma | TNFa */
@@ -2131,6 +2133,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON40489833 = "OMOP:40489833",
     /** basophil percentage | Basophils/100 leukocytes in Blood */
     OMOPCOLON3022096 = "OMOP:3022096",
+    /** basophil percentage | Percentage of WBC that is basophils | basophil ratio */
+    OBACOLON2045390 = "OBA:2045390",
     /** LOINC | Deceleration time | Blood flow deceleration time during diastole */
     OMOPCOLON37057122 = "OMOP:37057122",
     /** SNOMED | DLCO | Carbon monoxide diffusing capacity measurement */
