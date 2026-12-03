@@ -15,19 +15,19 @@ prefixes:
   OMOP: https://athena.ohdsi.org/search-terms/terms/
   DUO: http://purl.obolibrary.org/obo/DUO_
   VBO: http://purl.obolibrary.org/obo/VBO_
-  ncbitaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   MONDO: http://purl.obolibrary.org/obo/MONDO_
   HP: http://purl.obolibrary.org/obo/HP_
   rxnorm: https://bioregistry.io/rxnorm:/
-  UOM: https://units-of-measurement.org/
+  UCUM: https://units-of-measurement.org/
   OBA: http://purl.obolibrary.org/obo/OBA_
-  ICD10CM: http://purl.bioontology.org/ontology/ICD10CM/
+  ICD10CM: https://icd.codes/icd10cm/
   MMO: http://purl.obolibrary.org/obo/MMO_
-  BAO: http://www.bioassayontology.org/bao#BAO_
+  BAO: http://identifiers.org/bao/
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   CMO: http://purl.obolibrary.org/obo/CMO_
-  EFO: http://www.ebi.ac.uk/efo/EFO_
+  EFO: http://identifiers.org/efo/
 
 default_prefix: bdchm
 default_range: string
@@ -183,7 +183,8 @@ classes:
       year_range:
         range: TimePeriod
         description: The time period demarcating the years between the start and end of the ResearchStudy (e.g., 2020-2021).
-        comments: The TimePoint defining the start of the year range should be set to 'January 1' of the year in question and the TimePoint defining the end of the year range should be set to 'December 31' of the year in question.
+        comments:
+          - The TimePoint defining the start of the year range should be set to 'January 1' of the year in question and the TimePoint defining the end of the year range should be set to 'December 31' of the year in question.
         required: false
       accession_number:
         range: string
@@ -278,7 +279,8 @@ classes:
       year_range:
         range: TimePeriod
         description: The time period demarcating the years between the start and end of the Visit (e.g., 2020-2021).
-        comments: The TimePoint defining the start of the year range should be set to 'January 1' of the year in question and the TimePoint defining the end of the year range should be set to 'December 31' of the year in question.
+        comments:
+          - The TimePoint defining the start of the year range should be set to 'January 1' of the year in question and the TimePoint defining the end of the year range should be set to 'December 31' of the year in question.
         required: false
       visit_provenance:
         range: VisitProvenanceEnum
@@ -311,7 +313,6 @@ classes:
       - identity
 
   TimePoint:
-    is_a: Entity
     description: >-
       A structured representation of a single point in time that allows direct/explicit declaration as a dateTime, specification in terms of offset from a defined index, or description of an event type as a proxy for the time point when it occurred.
     attributes:
@@ -333,7 +334,6 @@ classes:
         required: false
 
   TimePeriod:
-    is_a: Entity
     description: >-
       A period of time between a start and end time point.
     attributes:
@@ -353,6 +353,7 @@ classes:
       A holder for ResearchStudy objects
     attributes:
       entries:
+        description: The ResearchStudy records held by this collection.
         range: ResearchStudy
         multivalued: true
         inlined: true
@@ -468,6 +469,7 @@ classes:
         description: A reference to the QuestionnaireItem that this QuestionnaireResponseItem responds to.
         required: true
       response_value:
+        description: The value captured for this questionnaire response item.
         range: QuestionnaireResponseValue
         inlined: true
         required: true
@@ -1674,7 +1676,6 @@ classes:
         range: SdohEnum
 
   CauseOfDeath:
-    is_a: Entity
     description: A class / complex datatype for handling both values and ordinality for causes of death.
     attributes:
       cause:
@@ -1719,7 +1720,6 @@ classes:
         required: false
 
   Context:
-    is_a: Entity
     description: The context within which an observation was made.
     attributes:
       activity:
@@ -1731,7 +1731,6 @@ classes:
         range: RelativeTimingEnum
 
   Activity:
-    is_a: Entity
     description: An activity that provides context to an observation.
     attributes:
       activity_type:
@@ -1769,6 +1768,7 @@ slots:
     range: Observation
     description: A set of one or more observations.
     multivalued: true
+    inlined_as_list: true
 
 enums:
   BaseEnum:
@@ -1875,7 +1875,7 @@ enums:
     reachable_from:
       source_ontology: obo:ncbitaxon
       source_nodes:
-        - ncbitaxon:131567 ## Cellular Organisms
+        - NCBITaxon:131567 ## Cellular Organisms
       include_self: false
       relationship_types:
         - rdfs:subClassOf
@@ -2274,12 +2274,26 @@ enums:
       relationship_types:
         - rdfs:subClassOf
 
+  CustomConditionConceptEnum:
+    description: >-
+      A constrained set of custom enumerative values for conditions not present in HPO or MONDO.
+    permissible_values:
+      "OMOP:4102124":
+        title: Carotid plaque
+        description: Carotid plaque
+        meaning: OMOP:4102124
+      "OMOP:37472817":
+        title: Interstitial lung abnormality
+        description: Interstitial lung abnormality
+        meaning: OMOP:37472817
+
   ConditionConceptEnum:
     description: >-
-      A constrained set of enumerative values containing both the MONDO values for human diseases and the HPO values for phenotypic abnormalities.
+      A constrained set of enumerative values containing the MONDO values for human diseases, the HPO values for phenotypic abnormalities, and the custom condition concepts.
     inherits:
-      - MondoHumanDiseaseEnum
+      - CustomConditionConceptEnum
       - HpoPhenotypicAbnormalityEnum
+      - MondoHumanDiseaseEnum
   
   ProvenanceEnum:
     description: >-
@@ -3522,6 +3536,7 @@ enums:
 
   AnalyteTypeEnum:
     name: AnalyteTypeEnum
+    description: The type of molecular analyte extracted or derived from a specimen.
     permissible_values:
       FFPE_DNA:
         description: Formalin-Fixed Paraffin-Embedded DNA
@@ -3552,6 +3567,7 @@ enums:
 
   SourceMaterialTypeEnum:
     name: SourceMaterialTypeEnum
+    description: The type of biological source material a specimen represents.
     permissible_values:
       ADDITIONAL_METASTATIC:
         description: A metastatic tumor sample collected in addition to a previously collected metastatic specimen.
@@ -3676,6 +3692,7 @@ enums:
 
   SpecimenCollectionMethodType:
     name: SpecimenCollectionMethodType
+    description: The method or procedure by which a specimen was collected.
     permissible_values:
       ORCHIECTOMY:
         description: Surgical removal of one or both testicles, typically performed to treat testicular cancer or as part of prostate cancer management.
@@ -3927,7 +3944,7 @@ enums:
   UnitOfMeasurementEnum:
     description: Standard units of measurement from the [Units of Measurement (UOM) ontology](https://units-of-measurement.org/). Units-of-measurement (UOM) provides URLs for Unified Code for Units of Measure (UCUM) codes, and mappings to a number of units ontologies and systems, in human- and machine-readable linked data formats.
     reachable_from:
-      source_ontology: UOM
+      source_ontology: UCUM
 
   GravityDomainEnum:
     description: Social Determinants of Health domains as defined in the Gravity Project
@@ -4288,9 +4305,9 @@ enums:
       "OMOP:4184637":
         description: "SNOMED hemo_a1c | Hemoglobin A1c measurement"
         meaning: OMOP:4184637
-      "OMOP:4284103":
-        description: "SNOMED icam | Lymphocyte antigen CD54"
-        meaning: OMOP:4284103
+      "OBA:2100050":
+        description: "ICAM-1 | amount of intercellular adhesion molecule 1 in blood | "
+        meaning: OBA:2100050
       "OMOP:3001804":
         description: "LOINC il1_beta | Interleukin 1 beta [Mass/volume] in Serum or Plasma"
         meaning: OMOP:3001804
@@ -4585,6 +4602,9 @@ enums:
       "OMOP:4020553":
         description: "SNOMED Oxygen saturation measurement | SpO2"
         meaning: OMOP:4020553
+      "CMO:0001324":
+        description: "oxygen saturation | The amount of oxygen bound to hemoglobin in the blood expressed as a percentage of the maximal binding capacity."
+        meaning: CMO:0001324
       "OMOP:4302666":
         description: "SNOMED Body temperature"
         meaning: OMOP:4302666
@@ -4807,6 +4827,9 @@ enums:
       "OMOP:3022096":
         description: "basophil percentage | Basophils/100 leukocytes in Blood"
         meaning: OMOP:3022096
+      "OBA:2045390":
+        description: "basophil percentage | Percentage of WBC that is basophils | basophil ratio"
+        meaning: OBA:2045390
       "OMOP:37057122":
         description: "LOINC | Deceleration time | Blood flow deceleration time during diastole"
         meaning: OMOP:37057122
@@ -5195,18 +5218,20 @@ enums:
   ActivityTypeEnum:
     description: A constrained set of enumerative values describing types of activities.
     permissible_values:
-      FASTING:
-        description: Abstaining from intake of food or liquid
+      ANTIHYPERLIPIDEMICS_MEDICATION_USE:
+        description: The act of taking one or more medication in the class of "antihyperlipidemics"
       BRONCHODILATOR_MEDICATION_USE:
         description: The act of taking one or more medication in the class of "bronchodilators"
       DIABETES_MEDICATION_USE:
         description: The act of taking one or more medication used in control of diabetes
-      ANTIHYPERLIPIDEMICS_MEDICATION_USE:
-        description: The act of taking one or more medication in the class of "antihyperlipidemics"
-      PHYSICAL_ACTIVITY:
-        description: The act of engaging in aerobic movement (e.g., brisk walking, running)
+      FASTING:
+        description: Abstaining from intake of food or liquid
       MEDICAL_PROCEDURE:
         description: A therapeutic or diagnostic procedure undertaken in the context of healthcare or research
+      PHYSICAL_ACTIVITY:
+        description: The act of engaging in aerobic movement (e.g., brisk walking, running)
+      SLEEP:
+        description: The act of sleeping or being in a state of rest
   
   MeasurementQualifierEnum:
     description: A constrained set of enumerative values describing qualifiers of a measurement.
