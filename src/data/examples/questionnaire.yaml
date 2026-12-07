@@ -1,0 +1,12 @@
+# Questionnaire: defined once, with its questions nested; responses refer to the questions by id
+Questionnaire:
+  id: 0b7e9f12-3c4d-5e6f-8a9b-0c1d2e3f4a5b # CES-D-10
+  name: CESD10
+  title: Center for Epidemiologic Studies Depression Scale, 10-item
+  items:
+    - id: 1a2b3c4d-5e6f-5a7b-8c9d-0e1f2a3b4c5d
+      ordinality: 1
+      text: "During the past week: I was bothered by things that usually don't bother me."
+    - id: 2b3c4d5e-6f7a-5b8c-9d0e-1f2a3b4c5d6e
+      ordinality: 2
+      text: "During the past week: I had trouble keeping my mind on what I was doing."
