@@ -411,7 +411,7 @@
 
 
 <h1 id="slot-associated_artifact">Slot: associated_artifact</h1>
-<p><em>A reference to the assay, file, or questionnaire that was used in generating this observation.</em></p>
+<p><em>A reference to the assay, file, or questionnaire response that was used in generating this observation.</em></p>
 <p>URI: <a href="https://w3id.org/bdchm/associated_artifact">bdchm:associated_artifact</a></p>
 <!-- no inheritance hierarchy -->
 
@@ -426,7 +426,32 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../DimensionalObservation/">DimensionalObservation</a></td>
+<td>A structured object that describes a single data item about the physical dime...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SpecimenQualityObservation/">SpecimenQualityObservation</a></td>
+<td>A structured object that describes a characteristic of a specimen indicative ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SpecimenQuantityObservation/">SpecimenQuantityObservation</a></td>
+<td>A structured object that describes a single data item about the quantity of a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Observation/">Observation</a></td>
+<td>A data structure with key (observation_type) and value (value) attributes tha...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../MeasurementObservation/">MeasurementObservation</a></td>
+<td>A data structure with key (observation_type) and value (value) attributes tha...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SdohObservation/">SdohObservation</a></td>
 <td>A data structure with key (observation_type) and value (value) attributes tha...</td>
 <td>no</td>
 </tr>
@@ -464,13 +489,13 @@
 <details>
 
 <pre><code class="language-yaml">name: associated_artifact
-description: A reference to the assay, file, or questionnaire that was used in generating
-  this observation.
+description: A reference to the assay, file, or questionnaire response that was used
+  in generating this observation.
 from_schema: https://w3id.org/bdchm
 rank: 1000
-owner: MeasurementObservation
+owner: Observation
 domain_of:
-- MeasurementObservation
+- Observation
 range: Entity
 required: false
 any_of:

@@ -287,6 +287,15 @@
 
       Observation : age_at_observation
 
+      Observation : associated_artifact
+
+
+
+
+    Observation --&gt; "0..1" Entity : associated_artifact
+    click Entity href "../Entity"
+
+
       Observation : associated_participant
 
 
@@ -472,6 +481,12 @@
 <td><a href="../context/">context</a></td>
 <td>* <br/> <a href="../Context/">Context</a></td>
 <td>The context within which an observation was made</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>0..1 <br/> <a href="../Entity/">Entity</a> or <br/><a href="../Assay/">Assay</a> or <br/><a href="../File/">File</a> or <br/><a href="../QuestionnaireResponse/">QuestionnaireResponse</a></td>
+<td>A reference to the assay, file, or questionnaire response that was used in ge...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -689,6 +704,20 @@ attributes:
     range: Context
     required: false
     multivalued: true
+  associated_artifact:
+    name: associated_artifact
+    description: A reference to the assay, file, or questionnaire response that was
+      used in generating this observation.
+    from_schema: https://w3id.org/bdchm
+    rank: 1000
+    domain_of:
+    - Observation
+    range: Entity
+    required: false
+    any_of:
+    - range: Assay
+    - range: File
+    - range: QuestionnaireResponse
 
 </code></pre>
 </details>
@@ -862,6 +891,21 @@ attributes:
     range: Context
     required: false
     multivalued: true
+  associated_artifact:
+    name: associated_artifact
+    description: A reference to the assay, file, or questionnaire response that was
+      used in generating this observation.
+    from_schema: https://w3id.org/bdchm
+    rank: 1000
+    owner: Observation
+    domain_of:
+    - Observation
+    range: Entity
+    required: false
+    any_of:
+    - range: Assay
+    - range: File
+    - range: QuestionnaireResponse
   associated_visit:
     name: associated_visit
     description: A reference to the Visit that is associated with this record.

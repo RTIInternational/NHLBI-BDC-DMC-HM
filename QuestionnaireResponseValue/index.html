@@ -272,10 +272,6 @@
 <div class="mermaid"> classDiagram
     class QuestionnaireResponseValue
     click QuestionnaireResponseValue href "../QuestionnaireResponseValue"
-      Entity &lt;|-- QuestionnaireResponseValue
-        click Entity href "../Entity"
-
-
       QuestionnaireResponseValue &lt;|-- QuestionnaireResponseValueDecimal
         click QuestionnaireResponseValueDecimal href "../QuestionnaireResponseValueDecimal"
       QuestionnaireResponseValue &lt;|-- QuestionnaireResponseValueBoolean
@@ -287,10 +283,7 @@
       QuestionnaireResponseValue &lt;|-- QuestionnaireResponseValueString
         click QuestionnaireResponseValueString href "../QuestionnaireResponseValueString"
 
-
       QuestionnaireResponseValue : code_concept
-
-      QuestionnaireResponseValue : id
 
       QuestionnaireResponseValue : value
 
@@ -298,15 +291,12 @@
 </div>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
-<li><a href="../Entity/">Entity</a><ul>
 <li><strong>QuestionnaireResponseValue</strong><ul>
 <li><a href="../QuestionnaireResponseValueDecimal/">QuestionnaireResponseValueDecimal</a></li>
 <li><a href="../QuestionnaireResponseValueBoolean/">QuestionnaireResponseValueBoolean</a></li>
 <li><a href="../QuestionnaireResponseValueInteger/">QuestionnaireResponseValueInteger</a></li>
 <li><a href="../QuestionnaireResponseValueTimePoint/">QuestionnaireResponseValueTimePoint</a></li>
 <li><a href="../QuestionnaireResponseValueString/">QuestionnaireResponseValueString</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -332,12 +322,6 @@
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Corresponding code for this value in an external terminology, if applicable, ...</td>
 <td>direct</td>
-</tr>
-<tr>
-<td><a href="../id/">id</a></td>
-<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td>The 'logical' identifier of the entity within the system of record</td>
-<td><a href="../Entity/">Entity</a></td>
 </tr>
 </tbody>
 </table>
@@ -391,7 +375,6 @@
 <pre><code class="language-yaml">name: QuestionnaireResponseValue
 description: Single-valued answer to the question. (FHIR)
 from_schema: https://w3id.org/bdchm
-is_a: Entity
 abstract: true
 slots:
 - value
@@ -420,7 +403,6 @@ attributes:
 <pre><code class="language-yaml">name: QuestionnaireResponseValue
 description: Single-valued answer to the question. (FHIR)
 from_schema: https://w3id.org/bdchm
-is_a: Entity
 abstract: true
 slot_usage:
   value:
@@ -449,27 +431,6 @@ attributes:
     domain_of:
     - QuestionnaireResponseValue
     range: string
-    required: true
-  id:
-    name: id
-    description: The 'logical' identifier of the entity within the system of record.  The
-      simple value of this attribute stands for an identifier of this data object
-      within the system, it can be used as a reference from other objects within the
-      same system (i.e. primary and foreign keys), and it should be unique per type
-      of object. The same data object copied to a different system will likely have
-      a different "id" in the new system since "id" values are system specific and
-      do not represent persistent business identifiers. Business identifiers are assigned
-      outside the information system and are captured in the "identifier" field. The
-      "id" field is more likely to be a serially or randomly generated value that
-      is assigned to the data object as it is created in a system.
-    from_schema: https://w3id.org/bdchm
-    rank: 1000
-    slot_uri: schema:identifier
-    identifier: true
-    owner: QuestionnaireResponseValue
-    domain_of:
-    - Entity
-    range: uriorcurie
     required: true
 
 </code></pre>

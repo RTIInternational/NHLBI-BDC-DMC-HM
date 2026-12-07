@@ -274,6 +274,15 @@
 
       SpecimenQualityObservation : age_at_observation
 
+      SpecimenQualityObservation : associated_artifact
+
+
+
+
+    SpecimenQualityObservation --&gt; "0..1" Entity : associated_artifact
+    click Entity href "../Entity"
+
+
       SpecimenQualityObservation : associated_participant
 
 
@@ -455,6 +464,12 @@
 <td><a href="../context/">context</a></td>
 <td>* <br/> <a href="../Context/">Context</a></td>
 <td>The context within which an observation was made</td>
+<td><a href="../Observation/">Observation</a></td>
+</tr>
+<tr>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>0..1 <br/> <a href="../Entity/">Entity</a> or <br/><a href="../Assay/">Assay</a> or <br/><a href="../File/">File</a> or <br/><a href="../QuestionnaireResponse/">QuestionnaireResponse</a></td>
+<td>A reference to the assay, file, or questionnaire response that was used in ge...</td>
 <td><a href="../Observation/">Observation</a></td>
 </tr>
 <tr>
@@ -719,6 +734,21 @@ attributes:
     range: Context
     required: false
     multivalued: true
+  associated_artifact:
+    name: associated_artifact
+    description: A reference to the assay, file, or questionnaire response that was
+      used in generating this observation.
+    from_schema: https://w3id.org/bdchm
+    rank: 1000
+    owner: SpecimenQualityObservation
+    domain_of:
+    - Observation
+    range: Entity
+    required: false
+    any_of:
+    - range: Assay
+    - range: File
+    - range: QuestionnaireResponse
   id:
     name: id
     description: The 'logical' identifier of the entity within the system of record.  The

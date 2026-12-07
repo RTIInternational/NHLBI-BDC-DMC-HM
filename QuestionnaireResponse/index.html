@@ -283,6 +283,15 @@
     click Visit href "../Visit"
 
 
+      QuestionnaireResponse : has_questionnaire
+
+
+
+
+    QuestionnaireResponse --&gt; "1" Questionnaire : has_questionnaire
+    click Questionnaire href "../Questionnaire"
+
+
       QuestionnaireResponse : id
 
       QuestionnaireResponse : items
@@ -290,7 +299,7 @@
 
 
 
-    QuestionnaireResponse --&gt; "1..*" QuestionnaireResponseItem : items
+    QuestionnaireResponse --&gt; "*" QuestionnaireResponseItem : items
     click QuestionnaireResponseItem href "../QuestionnaireResponseItem"
 
 
@@ -321,6 +330,12 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../has_questionnaire/">has_questionnaire</a></td>
+<td>1 <br/> <a href="../Questionnaire/">Questionnaire</a></td>
+<td>A reference to the Questionnaire that this QuestionnaireResponse answers</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../age_at_response/">age_at_response</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td>The age (in days) of the Participant when the QuestionnaireResponse was captu...</td>
@@ -328,7 +343,7 @@
 </tr>
 <tr>
 <td><a href="../items/">items</a></td>
-<td>1..* <br/> <a href="../QuestionnaireResponseItem/">QuestionnaireResponseItem</a></td>
+<td>* <br/> <a href="../QuestionnaireResponseItem/">QuestionnaireResponseItem</a></td>
 <td>A collection of QuestionnaireResponseItem objects which encapsulate the quest...</td>
 <td>direct</td>
 </tr>
@@ -352,7 +367,37 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../DimensionalObservation/">DimensionalObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>any_of[range]</td>
+<td><a href="./">QuestionnaireResponse</a></td>
+</tr>
+<tr>
+<td><a href="../SpecimenQualityObservation/">SpecimenQualityObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>any_of[range]</td>
+<td><a href="./">QuestionnaireResponse</a></td>
+</tr>
+<tr>
+<td><a href="../SpecimenQuantityObservation/">SpecimenQuantityObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>any_of[range]</td>
+<td><a href="./">QuestionnaireResponse</a></td>
+</tr>
+<tr>
+<td><a href="../Observation/">Observation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>any_of[range]</td>
+<td><a href="./">QuestionnaireResponse</a></td>
+</tr>
+<tr>
 <td><a href="../MeasurementObservation/">MeasurementObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>any_of[range]</td>
+<td><a href="./">QuestionnaireResponse</a></td>
+</tr>
+<tr>
+<td><a href="../SdohObservation/">SdohObservation</a></td>
 <td><a href="../associated_artifact/">associated_artifact</a></td>
 <td>any_of[range]</td>
 <td><a href="./">QuestionnaireResponse</a></td>
@@ -399,6 +444,17 @@ slot_usage:
     name: associated_visit
     required: true
 attributes:
+  has_questionnaire:
+    name: has_questionnaire
+    description: A reference to the Questionnaire that this QuestionnaireResponse
+      answers. One Questionnaire serves every response to that instrument, whichever
+      of its questions a participant was asked.
+    from_schema: https://w3id.org/bdchm
+    rank: 1000
+    domain_of:
+    - QuestionnaireResponse
+    range: Questionnaire
+    required: true
   age_at_response:
     name: age_at_response
     description: The age (in days) of the Participant when the QuestionnaireResponse
@@ -414,14 +470,18 @@ attributes:
   items:
     name: items
     description: A collection of QuestionnaireResponseItem objects which encapsulate
-      the question being asked and the response.
+      the question being asked and the response. Holds only the questions this participant
+      answered, so a response need not cover every item of its Questionnaire (skipped
+      or conditional questions are simply absent). May be empty when only a score
+      derived from the response is available.
     from_schema: https://w3id.org/bdchm
     domain_of:
     - Questionnaire
     - QuestionnaireResponse
     range: QuestionnaireResponseItem
-    required: true
+    required: false
     multivalued: true
+    inlined_as_list: true
 
 </code></pre>
 </details>
@@ -437,6 +497,18 @@ slot_usage:
     name: associated_visit
     required: true
 attributes:
+  has_questionnaire:
+    name: has_questionnaire
+    description: A reference to the Questionnaire that this QuestionnaireResponse
+      answers. One Questionnaire serves every response to that instrument, whichever
+      of its questions a participant was asked.
+    from_schema: https://w3id.org/bdchm
+    rank: 1000
+    owner: QuestionnaireResponse
+    domain_of:
+    - QuestionnaireResponse
+    range: Questionnaire
+    required: true
   age_at_response:
     name: age_at_response
     description: The age (in days) of the Participant when the QuestionnaireResponse
@@ -453,15 +525,20 @@ attributes:
   items:
     name: items
     description: A collection of QuestionnaireResponseItem objects which encapsulate
-      the question being asked and the response.
+      the question being asked and the response. Holds only the questions this participant
+      answered, so a response need not cover every item of its Questionnaire (skipped
+      or conditional questions are simply absent). May be empty when only a score
+      derived from the response is available.
     from_schema: https://w3id.org/bdchm
     owner: QuestionnaireResponse
     domain_of:
     - Questionnaire
     - QuestionnaireResponse
     range: QuestionnaireResponseItem
-    required: true
+    required: false
     multivalued: true
+    inlined: true
+    inlined_as_list: true
   associated_visit:
     name: associated_visit
     description: A reference to the Visit that is associated with this record.

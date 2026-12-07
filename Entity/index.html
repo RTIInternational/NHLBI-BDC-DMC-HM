@@ -294,10 +294,6 @@
         click QuestionnaireItem href "../QuestionnaireItem"
       Entity &lt;|-- QuestionnaireResponse
         click QuestionnaireResponse href "../QuestionnaireResponse"
-      Entity &lt;|-- QuestionnaireResponseItem
-        click QuestionnaireResponseItem href "../QuestionnaireResponseItem"
-      Entity &lt;|-- QuestionnaireResponseValue
-        click QuestionnaireResponseValue href "../QuestionnaireResponseValue"
       Entity &lt;|-- Condition
         click Condition href "../Condition"
       Entity &lt;|-- Procedure
@@ -353,8 +349,6 @@
 <li><a href="../Questionnaire/">Questionnaire</a></li>
 <li><a href="../QuestionnaireItem/">QuestionnaireItem</a></li>
 <li><a href="../QuestionnaireResponse/">QuestionnaireResponse</a></li>
-<li><a href="../QuestionnaireResponseItem/">QuestionnaireResponseItem</a></li>
-<li><a href="../QuestionnaireResponseValue/">QuestionnaireResponseValue</a></li>
 <li><a href="../Condition/">Condition</a></li>
 <li><a href="../Procedure/">Procedure</a></li>
 <li><a href="../ImagingStudy/">ImagingStudy</a></li>
@@ -419,6 +413,12 @@
 <td><a href="./">Entity</a></td>
 </tr>
 <tr>
+<td><a href="../DimensionalObservation/">DimensionalObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>range</td>
+<td><a href="./">Entity</a></td>
+</tr>
+<tr>
 <td><a href="../DimensionalObservationSet/">DimensionalObservationSet</a></td>
 <td><a href="../focus/">focus</a></td>
 <td>range</td>
@@ -437,8 +437,20 @@
 <td><a href="./">Entity</a></td>
 </tr>
 <tr>
+<td><a href="../SpecimenQualityObservation/">SpecimenQualityObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>range</td>
+<td><a href="./">Entity</a></td>
+</tr>
+<tr>
 <td><a href="../SpecimenQuantityObservation/">SpecimenQuantityObservation</a></td>
 <td><a href="../focus/">focus</a></td>
+<td>range</td>
+<td><a href="./">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../SpecimenQuantityObservation/">SpecimenQuantityObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
 <td>range</td>
 <td><a href="./">Entity</a></td>
 </tr>
@@ -455,6 +467,12 @@
 <td><a href="./">Entity</a></td>
 </tr>
 <tr>
+<td><a href="../Observation/">Observation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td>range</td>
+<td><a href="./">Entity</a></td>
+</tr>
+<tr>
 <td><a href="../MeasurementObservationSet/">MeasurementObservationSet</a></td>
 <td><a href="../focus/">focus</a></td>
 <td>range</td>
@@ -462,13 +480,13 @@
 </tr>
 <tr>
 <td><a href="../MeasurementObservation/">MeasurementObservation</a></td>
-<td><a href="../associated_artifact/">associated_artifact</a></td>
+<td><a href="../focus/">focus</a></td>
 <td>range</td>
 <td><a href="./">Entity</a></td>
 </tr>
 <tr>
 <td><a href="../MeasurementObservation/">MeasurementObservation</a></td>
-<td><a href="../focus/">focus</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
 <td>range</td>
 <td><a href="./">Entity</a></td>
 </tr>
@@ -481,6 +499,12 @@
 <tr>
 <td><a href="../SdohObservation/">SdohObservation</a></td>
 <td><a href="../focus/">focus</a></td>
+<td>range</td>
+<td><a href="./">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../SdohObservation/">SdohObservation</a></td>
+<td><a href="../associated_artifact/">associated_artifact</a></td>
 <td>range</td>
 <td><a href="./">Entity</a></td>
 </tr>
