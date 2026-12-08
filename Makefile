@@ -204,7 +204,7 @@ gendoc: $(DOCDIR)
 #	$(RUN) gen-doc ${GEN_DOC_ARGS} -d $(DOCDIR) --template-directory $(TEMPLATEDIR) $(SOURCE_SCHEMA_PATH)
 
 genjsonschema: 
-	$(RUN) gen-json-schema $(SOURCE_SCHEMA_PATH) > $(GENERATEDDIR)/bdchm.schema.json
+	$(RUN) gen-json-schema --include-range-class-descendants $(SOURCE_SCHEMA_PATH) > $(GENERATEDDIR)/bdchm.schema.json
 
 gentypescriptschema:
 	$(RUN) gen-typescript $(SOURCE_SCHEMA_PATH) > $(GENERATEDDIR)/bdchm.schema.ts

@@ -10,13 +10,6 @@ export type ResearchStudyCollectionId = string;
 export type QuestionnaireId = string;
 export type QuestionnaireItemId = string;
 export type QuestionnaireResponseId = string;
-export type QuestionnaireResponseItemId = string;
-export type QuestionnaireResponseValueId = string;
-export type QuestionnaireResponseValueDecimalId = string;
-export type QuestionnaireResponseValueBooleanId = string;
-export type QuestionnaireResponseValueIntegerId = string;
-export type QuestionnaireResponseValueTimePointId = string;
-export type QuestionnaireResponseValueStringId = string;
 export type ConditionId = string;
 export type ProcedureId = string;
 export type ImagingStudyId = string;
@@ -2681,10 +2674,10 @@ export interface ResearchStudyCollection extends Entity {
 
 
 /**
- * A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR)
+ * A Questionnaire is an organized collection of questions intended to solicit information from patients, providers or other individuals involved in the healthcare domain. They may be simple flat lists of questions or can be hierarchically organized in groups and sub-groups, each containing questions. The Questionnaire defines the questions to be asked, how they are ordered and grouped, any intervening instructional text and what the constraints are on the allowed answers. The results of a Questionnaire can be communicated using the QuestionnaireResponse. (FHIR) A Questionnaire is not tied to a Participant; a published instrument such as the CES-D is defined once and shared by every study and QuestionnaireResponse that uses it.
  */
 export interface Questionnaire extends Entity {
-    /** A 'business' identifier or accession number for the entity, typically as provided by an external system or authority, that are globally unique and persist across implementing systems. Also, since these identifiers are created outside the information system through a specific business process, the Identifier type has additional attributes to capture this additional metadata so the actual identifier values are qualified by the context that created those values. This additional context allows "identifier" instances to be transmitted as business data across systems while still being able to trace them back to the system of origin. */
+    /** Standard identifiers for the instrument, such as a LOINC panel code for a published questionnaire. Leave empty for study-specific questionnaires that have no external identifier. */
     identity?: string[],
     /** Name for this Questionnaire (computer friendly) */
     name?: string,
@@ -2704,8 +2697,8 @@ export interface Questionnaire extends Entity {
     copyright_label?: string,
     /** The language(s) in which questions are presented. */
     language?: string[],
-    /** A collection of QuestionnaireItem objects which encapsulate the question being asked. */
-    items: QuestionnaireItemId[],
+    /** A collection of QuestionnaireItem objects which encapsulate the question being asked. The items are nested in the Questionnaire and keep their own ids, so a QuestionnaireResponseItem can refer to the question it answers. */
+    items: QuestionnaireItem[],
 }
 
 
@@ -2732,28 +2725,30 @@ export interface QuestionnaireItem extends Entity {
 export interface QuestionnaireResponse extends Entity {
     /** A reference to the Visit that is associated with this record. */
     associated_visit: VisitId,
+    /** A reference to the Questionnaire that this QuestionnaireResponse answers. One Questionnaire serves every response to that instrument, whichever of its questions a participant was asked. */
+    has_questionnaire: QuestionnaireId,
     /** The age (in days) of the Participant when the QuestionnaireResponse was captured. */
     age_at_response?: number,
-    /** A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. */
-    items: QuestionnaireResponseItemId[],
+    /** A collection of QuestionnaireResponseItem objects which encapsulate the question being asked and the response. Holds only the questions this participant answered, so a response need not cover every item of its Questionnaire (skipped or conditional questions are simply absent). May be empty when only a score derived from the response is available. */
+    items?: QuestionnaireResponseItem[],
 }
 
 
 /**
  * QuestionnaireResponseItem provides a complete or partial list of answers to a set of questions filled when responding to a questionnaire. (FHIR)
  */
-export interface QuestionnaireResponseItem extends Entity {
+export interface QuestionnaireResponseItem {
     /** A reference to the QuestionnaireItem that this QuestionnaireResponseItem responds to. */
     has_questionnaire_item: QuestionnaireItemId,
     /** The value captured for this questionnaire response item. */
-    response_value: QuestionnaireResponseValueId,
+    response_value: QuestionnaireResponseValue,
 }
 
 
 /**
  * Single-valued answer to the question. (FHIR)
  */
-export interface QuestionnaireResponseValue extends Entity {
+export interface QuestionnaireResponseValue {
     /** A general slot to hold a value. */
     value: string,
     /** Corresponding code for this value in an external terminology, if applicable, or as defined in the questionnaire itself.  For example, if the question is "What is your sex?" and the answer is "Female", the code might "1" for a custom-defined questionnaire, or "loinc:LA3-6" for a standard terminology. */
@@ -3278,6 +3273,8 @@ export interface Observation extends Entity {
     value_enum?: string,
     /** The context within which an observation was made. */
     context?: Context[],
+    /** A reference to the assay, file, or questionnaire response that was used in generating this observation. */
+    associated_artifact?: EntityId,
 }
 
 
@@ -3298,8 +3295,6 @@ export interface MeasurementObservation extends Observation {
     range_high?: Quantity,
     /** The type of Observation being represented (e.g. 'diastolic blood pressure') */
     observation_type: string,
-    /** A reference to the assay, file, or questionnaire that was used in generating this observation. */
-    associated_artifact?: EntityId,
     /** The body site that is the focus of this observation, if applicable. */
     body_site?: BodySiteId,
     /** The position of the body that is the focus of this observation, if applicable. */
