@@ -855,7 +855,128 @@
                 "focus": {
                     "description": "The entity or entities directly observed/measured in generating an observation result.",
                     "items": {
-                        "$ref": "#/$defs/Entity"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Person"
+                            },
+                            {
+                                "$ref": "#/$defs/Demography"
+                            },
+                            {
+                                "$ref": "#/$defs/Participant"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Consent"
+                            },
+                            {
+                                "$ref": "#/$defs/Visit"
+                            },
+                            {
+                                "$ref": "#/$defs/Organization"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudyCollection"
+                            },
+                            {
+                                "$ref": "#/$defs/Questionnaire"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireItem"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireResponse"
+                            },
+                            {
+                                "$ref": "#/$defs/Condition"
+                            },
+                            {
+                                "$ref": "#/$defs/Procedure"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Exposure"
+                            },
+                            {
+                                "$ref": "#/$defs/File"
+                            },
+                            {
+                                "$ref": "#/$defs/Document"
+                            },
+                            {
+                                "$ref": "#/$defs/Specimen"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenContainer"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenCreationActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenProcessingActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenStorageActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenTransportActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/BiologicProduct"
+                            },
+                            {
+                                "$ref": "#/$defs/Substance"
+                            },
+                            {
+                                "$ref": "#/$defs/BodySite"
+                            },
+                            {
+                                "$ref": "#/$defs/ObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/Observation"
+                            },
+                            {
+                                "$ref": "#/$defs/Assay"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQualityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQuantityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingFile"
+                            },
+                            {
+                                "$ref": "#/$defs/DrugExposure"
+                            },
+                            {
+                                "$ref": "#/$defs/DeviceExposure"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
@@ -1926,7 +2047,128 @@
                 "focus": {
                     "description": "The entity or entities directly observed/measured in generating an observation result.",
                     "items": {
-                        "$ref": "#/$defs/Entity"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Person"
+                            },
+                            {
+                                "$ref": "#/$defs/Demography"
+                            },
+                            {
+                                "$ref": "#/$defs/Participant"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Consent"
+                            },
+                            {
+                                "$ref": "#/$defs/Visit"
+                            },
+                            {
+                                "$ref": "#/$defs/Organization"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudyCollection"
+                            },
+                            {
+                                "$ref": "#/$defs/Questionnaire"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireItem"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireResponse"
+                            },
+                            {
+                                "$ref": "#/$defs/Condition"
+                            },
+                            {
+                                "$ref": "#/$defs/Procedure"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Exposure"
+                            },
+                            {
+                                "$ref": "#/$defs/File"
+                            },
+                            {
+                                "$ref": "#/$defs/Document"
+                            },
+                            {
+                                "$ref": "#/$defs/Specimen"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenContainer"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenCreationActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenProcessingActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenStorageActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenTransportActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/BiologicProduct"
+                            },
+                            {
+                                "$ref": "#/$defs/Substance"
+                            },
+                            {
+                                "$ref": "#/$defs/BodySite"
+                            },
+                            {
+                                "$ref": "#/$defs/ObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/Observation"
+                            },
+                            {
+                                "$ref": "#/$defs/Assay"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQualityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQuantityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingFile"
+                            },
+                            {
+                                "$ref": "#/$defs/DrugExposure"
+                            },
+                            {
+                                "$ref": "#/$defs/DeviceExposure"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
@@ -2472,7 +2714,128 @@
                 "focus": {
                     "description": "The entity or entities directly observed/measured in generating an observation result.",
                     "items": {
-                        "$ref": "#/$defs/Entity"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Person"
+                            },
+                            {
+                                "$ref": "#/$defs/Demography"
+                            },
+                            {
+                                "$ref": "#/$defs/Participant"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Consent"
+                            },
+                            {
+                                "$ref": "#/$defs/Visit"
+                            },
+                            {
+                                "$ref": "#/$defs/Organization"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudyCollection"
+                            },
+                            {
+                                "$ref": "#/$defs/Questionnaire"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireItem"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireResponse"
+                            },
+                            {
+                                "$ref": "#/$defs/Condition"
+                            },
+                            {
+                                "$ref": "#/$defs/Procedure"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Exposure"
+                            },
+                            {
+                                "$ref": "#/$defs/File"
+                            },
+                            {
+                                "$ref": "#/$defs/Document"
+                            },
+                            {
+                                "$ref": "#/$defs/Specimen"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenContainer"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenCreationActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenProcessingActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenStorageActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenTransportActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/BiologicProduct"
+                            },
+                            {
+                                "$ref": "#/$defs/Substance"
+                            },
+                            {
+                                "$ref": "#/$defs/BodySite"
+                            },
+                            {
+                                "$ref": "#/$defs/ObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/Observation"
+                            },
+                            {
+                                "$ref": "#/$defs/Assay"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQualityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQuantityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingFile"
+                            },
+                            {
+                                "$ref": "#/$defs/DrugExposure"
+                            },
+                            {
+                                "$ref": "#/$defs/DeviceExposure"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
@@ -2496,7 +2859,26 @@
                 "observations": {
                     "description": "A set of one or more observations.",
                     "items": {
-                        "$ref": "#/$defs/Observation"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Observation"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQualityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQuantityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservation"
+                            }
+                        ]
                     },
                     "type": "array"
                 },
@@ -3176,7 +3558,23 @@
                     "type": "string"
                 },
                 "response_value": {
-                    "$ref": "#/$defs/QuestionnaireResponseValue",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuestionnaireResponseValueDecimal"
+                        },
+                        {
+                            "$ref": "#/$defs/QuestionnaireResponseValueBoolean"
+                        },
+                        {
+                            "$ref": "#/$defs/QuestionnaireResponseValueInteger"
+                        },
+                        {
+                            "$ref": "#/$defs/QuestionnaireResponseValueTimePoint"
+                        },
+                        {
+                            "$ref": "#/$defs/QuestionnaireResponseValueString"
+                        }
+                    ],
                     "description": "The value captured for this questionnaire response item."
                 }
             },
@@ -3822,7 +4220,128 @@
                 "focus": {
                     "description": "The entity or entities directly observed/measured in generating an observation result.",
                     "items": {
-                        "$ref": "#/$defs/Entity"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Person"
+                            },
+                            {
+                                "$ref": "#/$defs/Demography"
+                            },
+                            {
+                                "$ref": "#/$defs/Participant"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Consent"
+                            },
+                            {
+                                "$ref": "#/$defs/Visit"
+                            },
+                            {
+                                "$ref": "#/$defs/Organization"
+                            },
+                            {
+                                "$ref": "#/$defs/ResearchStudyCollection"
+                            },
+                            {
+                                "$ref": "#/$defs/Questionnaire"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireItem"
+                            },
+                            {
+                                "$ref": "#/$defs/QuestionnaireResponse"
+                            },
+                            {
+                                "$ref": "#/$defs/Condition"
+                            },
+                            {
+                                "$ref": "#/$defs/Procedure"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingStudy"
+                            },
+                            {
+                                "$ref": "#/$defs/Exposure"
+                            },
+                            {
+                                "$ref": "#/$defs/File"
+                            },
+                            {
+                                "$ref": "#/$defs/Document"
+                            },
+                            {
+                                "$ref": "#/$defs/Specimen"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenContainer"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenCreationActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenProcessingActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenStorageActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenTransportActivity"
+                            },
+                            {
+                                "$ref": "#/$defs/BiologicProduct"
+                            },
+                            {
+                                "$ref": "#/$defs/Substance"
+                            },
+                            {
+                                "$ref": "#/$defs/BodySite"
+                            },
+                            {
+                                "$ref": "#/$defs/ObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/Observation"
+                            },
+                            {
+                                "$ref": "#/$defs/Assay"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQualityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SpecimenQuantityObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservation"
+                            },
+                            {
+                                "$ref": "#/$defs/DimensionalObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/MeasurementObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/SdohObservationSet"
+                            },
+                            {
+                                "$ref": "#/$defs/ImagingFile"
+                            },
+                            {
+                                "$ref": "#/$defs/DrugExposure"
+                            },
+                            {
+                                "$ref": "#/$defs/DeviceExposure"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
