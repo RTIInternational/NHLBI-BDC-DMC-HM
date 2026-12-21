@@ -2523,6 +2523,9 @@ enums:
       "OMOP:4178405":
         description: "SNOMED revascularization - action"
         meaning: OMOP:4178405
+      "OMOP:4174456":
+        description: "SNOMED Fluoroscopy guided percutaneous transluminal balloon angioplasty of artery with contrast | balloon angioplasty"
+        meaning: OMOP:4174456
       "OMOP:4223020":
         description: "SNOMED cardiac catheterization"
         meaning: OMOP:4223020
