@@ -526,6 +526,8 @@ export enum ProcedureConceptEnum {
     OMOPCOLON4044550 = "OMOP:4044550",
     /** SNOMED revascularization - action */
     OMOPCOLON4178405 = "OMOP:4178405",
+    /** SNOMED Fluoroscopy guided percutaneous transluminal balloon angioplasty of artery with contrast | balloon angioplasty */
+    OMOPCOLON4174456 = "OMOP:4174456",
     /** SNOMED cardiac catheterization */
     OMOPCOLON4223020 = "OMOP:4223020",
 };
@@ -1772,6 +1774,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON4241837 = "OMOP:4241837",
     /** LOINC fev1_fvc | FEV1/FVC */
     OMOPCOLON3011505 = "OMOP:3011505",
+    /** LOINC FEV1/FVC --post bronchodilation */
+    OMOPCOLON42868459 = "OMOP:42868459",
     /** LOINC fruit_serving | Fruit servings 24 hour Estimated */
     OMOPCOLON21493059 = "OMOP:21493059",
     /** SNOMED fvc | Forced vital capacity */
@@ -1938,6 +1942,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON1617307 = "OMOP:1617307",
     /** SNOMED Mean arterial pressure */
     OMOPCOLON37168599 = "OMOP:37168599",
+    /** mean arterial blood pressure | The average blood pressure within an artery over a specified period of time. */
+    CMOCOLON0000009 = "CMO:0000009",
     /** SNOMED MCH - Mean corpuscular haemoglobin */
     OMOPCOLON37398674 = "OMOP:37398674",
     /** SNOMED MCV - Mean corpuscular volume */
@@ -2028,6 +2034,8 @@ export enum MeasurementObservationTypeEnum {
     OMOPCOLON42868473 = "OMOP:42868473",
     /** 8-epi-prostaglandin F2alpha amount in urine | The amount of a 8-epi-prostaglandin F2alpha when measured in urine. | 8-epi-PGF2a */
     OBACOLON2100046 = "OBA:2100046",
+    /** LOINC Prostaglandin F2 alpha [Mass/volume] in Serum or Plasma */
+    OMOPCOLON3022371 = "OMOP:3022371",
     /** amount of 1-alkyl-2-acetylglycerophosphocholine esterase activity in blood | The amount of a 1-alkyl-2-acetylglycerophosphocholine esterase activity when measured in blood. | LP-PLA2 */
     OBACOLON2100055 = "OBA:2100055",
     /** albumin to creatinine ratio in urine | A compound attribute that is the ratio of urine albumin amount to urine creatinine amount. | uACR */
